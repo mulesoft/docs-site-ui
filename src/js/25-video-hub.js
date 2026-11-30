@@ -68,12 +68,6 @@
         const title = document.createElement('span')
         title.textContent = item.title
         step.append(title)
-        if (item.tags?.length) {
-          const tags = document.createElement('span')
-          tags.className = 'video-hub-path-step-tags'
-          tags.textContent = item.tags.join(', ')
-          step.append(tags)
-        }
         steps.append(step)
       })
     } else {
