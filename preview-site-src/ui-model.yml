@@ -65,7 +65,7 @@ site:
         - items:
           - content: Release Notes by Month
             url: /release-notes/by-date-index.html
-          - content: Release Notes by Product
+          - content: Release Notes by Function
             url: /release-notes/
       versions:
       - *release_notes_latest
