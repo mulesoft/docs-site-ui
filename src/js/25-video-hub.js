@@ -121,6 +121,9 @@
         if (!window.location.hostname) {
           const siteRoot = window.location.href.split('/build/site')[0] + '/build/site'
           docs.href = `${siteRoot}${video.docUrl}`
+        } else if (/^(?:dev-docs-internal\.|beta\.docs\.mulesoft\.com$)/.test(window.location.hostname)) {
+          const betaPrefix = window.location.pathname.match(/^\/(beta-[^/]+)/)?.[1]
+          docs.href = betaPrefix ? `/${betaPrefix}${video.docUrl}` : video.docUrl
         } else {
           docs.href = video.docUrl
         }
