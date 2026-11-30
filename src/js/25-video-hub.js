@@ -118,7 +118,12 @@
 
       const docs = card.querySelector('[data-video-docs]')
       if (video.docUrl) {
-        docs.href = video.docUrl
+        if (!window.location.hostname) {
+          const siteRoot = window.location.href.split('/build/site')[0] + '/build/site'
+          docs.href = `${siteRoot}${video.docUrl}`
+        } else {
+          docs.href = video.docUrl
+        }
         docs.setAttribute('aria-label', `Read docs: ${video.title}`)
       } else {
         docs.remove()
