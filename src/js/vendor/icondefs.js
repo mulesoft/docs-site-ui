@@ -1202,7 +1202,7 @@
       ],
     },
     {
-      id: 'icon-nav-component-bridget-integration',
+      id: 'icon-nav-component-ms-bridget-integration',
       viewBox: '0 0 24 24',
       paths: [
         // modules/platform/design_system/icons/ui/assets/utility/bridget.svg
