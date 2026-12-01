@@ -1499,7 +1499,7 @@
       ],
     },
     {
-      id: 'icon-nav-page-agent-fabric-index',
+      id: 'icon-nav-page-agent-fabric',
       viewBox: '0 0 24 24',
       paths: [
         // lume-icons/utility/house
