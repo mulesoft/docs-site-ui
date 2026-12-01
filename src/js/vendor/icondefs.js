@@ -1217,7 +1217,6 @@
         {
           d: 'M13.875 15.2191C14.3063 14.8741 14.9362 14.9441 15.2812 15.3754C15.6263 15.8067 15.5563 16.4366 15.125 16.7816C14.1649 17.5498 13.1176 18.0004 12 18.0004C10.8824 18.0004 9.83514 17.5498 8.875 16.7816C8.44374 16.4366 8.37374 15.8067 8.71875 15.3754C9.06376 14.9441 9.69374 14.8741 10.125 15.2191C10.8315 15.7844 11.4509 16.0004 12 16.0004C12.5491 16.0004 13.1685 15.7844 13.875 15.2191Z',
           fill: 'var(--lume-c-icon-color-foreground-3)',
-          // fill: 'currentColor'
           'fill-rule': 'evenodd',
           'clip-rule': 'evenodd',
         },
@@ -1314,7 +1313,7 @@
       ],
     },
     {
-      id: 'icon-nav-component-general-home-ms-java-support',
+      id: 'icon-nav-component-ms-java-support',
       viewBox: '0 0 24 24',
       paths: [
         // lume-icons/utility/code
@@ -1345,7 +1344,7 @@
       paths: serverCloudPaths,
     },
     {
-      id: 'icon-nav-page-agent-fabric-af-get-started',
+      id: 'icon-nav-page-agent-fabric-get-started',
       viewBox: '0 0 24 24',
       paths: [
         // lume-icons/utility/agent-fabric
