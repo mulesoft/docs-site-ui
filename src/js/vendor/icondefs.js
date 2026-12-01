@@ -1369,6 +1369,19 @@
       paths: serverCloudPaths,
     },
     {
+      id: 'icon-nav-page-agent-fabric',
+      viewBox: '0 0 24 24',
+      paths: [
+        // lume-icons/utility/house
+        {
+          d: 'M10.543 2.589a2 2 0 0 1 2.914 0l6.02 6.4.003.002 2.248 2.39a1 1 0 1 1-1.456 1.37l-.522-.554v7.67A2.13 2.13 0 0 1 17.625 22H6.375a2.13 2.13 0 0 1-2.125-2.133v-7.67l-.522.555a1 1 0 0 1-1.456-1.37l2.248-2.39.003-.004 6.02-6.399ZM6.25 10.071V20h2.77v-4.867A2.13 2.13 0 0 1 11.145 13h1.731a2.13 2.13 0 0 1 2.125 2.133V20h2.749v-9.929L12 3.96l-5.75 6.112ZM13.001 20v-5H11.02v5H13Z',
+          fill: 'var(--lume-c-icon-color-foreground-3)',
+          'fill-rule': 'evenodd',
+          'clip-rule': 'evenodd',
+        },
+      ],
+    },
+    {
       id: 'icon-nav-page-agent-fabric-get-started',
       viewBox: '0 0 24 24',
       paths: [
@@ -1501,19 +1514,6 @@
           fill: 'var(--lume-c-icon-color-foreground-3)',
           'clip-rule': 'evenodd',
           'fill-rule': 'evenodd',
-        },
-      ],
-    },
-    {
-      id: 'icon-nav-component-agent-fabric',
-      viewBox: '0 0 24 24',
-      paths: [
-        // lume-icons/utility/house
-        {
-          d: 'M10.543 2.589a2 2 0 0 1 2.914 0l6.02 6.4.003.002 2.248 2.39a1 1 0 1 1-1.456 1.37l-.522-.554v7.67A2.13 2.13 0 0 1 17.625 22H6.375a2.13 2.13 0 0 1-2.125-2.133v-7.67l-.522.555a1 1 0 0 1-1.456-1.37l2.248-2.39.003-.004 6.02-6.399ZM6.25 10.071V20h2.77v-4.867A2.13 2.13 0 0 1 11.145 13h1.731a2.13 2.13 0 0 1 2.125 2.133V20h2.749v-9.929L12 3.96l-5.75 6.112ZM13.001 20v-5H11.02v5H13Z',
-          fill: 'var(--lume-c-icon-color-foreground-3)',
-          'fill-rule': 'evenodd',
-          'clip-rule': 'evenodd',
         },
       ],
     },
