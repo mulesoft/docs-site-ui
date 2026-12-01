@@ -469,7 +469,7 @@ nav:
   - title: Getting Started
     components: general
     spreadSingleItem: true
-  - title: Docs by Product
+  - title: Docs by Function
     components: ['*', anypoint-cli]
 page:
   src:
