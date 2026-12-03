@@ -20,7 +20,18 @@
       root.setAttribute('role', 'status')
       return
     }
-    const videos = Array.isArray(catalog.videos) ? catalog.videos : []
+    const productNameAliases = {
+      gateway: 'Omni Gateway',
+      'flex gateway': 'Omni Gateway',
+      'anypoint flex gateway': 'Omni Gateway',
+      pdk: 'Omni Gateway PDK',
+      'flex gateway pdk': 'Omni Gateway PDK',
+      'anypoint flex gateway pdk': 'Omni Gateway PDK',
+    }
+    const videos = (Array.isArray(catalog.videos) ? catalog.videos : []).map((video) => ({
+      ...video,
+      product: productNameAliases[video.product.toLowerCase()] || video.product,
+    }))
     const intro = document.querySelector('[data-video-intro]')
     if (catalog.intro) intro.textContent = catalog.intro
     const products = [...new Map(videos.map((video) => [video.productId, video.product])).entries()]
