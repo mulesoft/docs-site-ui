@@ -427,10 +427,14 @@ svg.nav-icon {
       float: right;
       height: 10px;
       margin-right: calc(0px - var(--lg));
-      mask-image: url("../img/icons/check.svg");
-      mask-repeat: no-repeat;
-      mask-size: contain;
       width: 10px;
+
+      &::before {
+        content: '\2713';
+        display: block;
+        font-size: 12px;
+        line-height: 10px;
+      }
     }
   }
 

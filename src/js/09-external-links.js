@@ -1,7 +1,6 @@
 ;(() => {
   'use strict'
 
-  const uiRootPath = document.getElementById('site-script').dataset.uiRootPath
   const learningMapSelector = 'article.learning-map'
 
   const appendExternalLinkIcon = (link) => {
@@ -9,21 +8,12 @@
     const isFooterLink = link?.offsetParent?.tagName === 'FOOTER'
     const isPageOptionsLink = link?.closest('.page-options-menu')
     if (!isDataWeavePlaygroundLink && !isFooterLink && !isPageOptionsLink) {
-      const externalLinkImg = createLinkImage('external-link', 'Leaving the Site')
-      link.appendChild(externalLinkImg)
+      const externalLinkIcon = document.createElement('span')
+      externalLinkIcon.classList.add('external-link-image')
+      externalLinkIcon.setAttribute('aria-hidden', 'true')
+      externalLinkIcon.textContent = '\u2197'
+      link.appendChild(externalLinkIcon)
     }
-  }
-
-  const createLinkImage = (iconName, titleText) => {
-    const img = document.createElement('img')
-    img.setAttribute('role', 'link')
-    img.classList.add(`${iconName}-image`)
-    img.src = `${uiRootPath}/img/icons/${iconName}.svg`
-    if (titleText) {
-      img.alt = titleText
-      img.setAttribute('title', titleText)
-    }
-    return img
   }
 
   const isExternalLink = (url) =>

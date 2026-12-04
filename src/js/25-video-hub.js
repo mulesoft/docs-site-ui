@@ -28,10 +28,17 @@
       'flex gateway pdk': 'Omni Gateway PDK',
       'anypoint flex gateway pdk': 'Omni Gateway PDK',
     }
-    const videos = (Array.isArray(catalog.videos) ? catalog.videos : []).map((video) => ({
-      ...video,
-      product: productNameAliases[video.product.toLowerCase()] || video.product,
-    }))
+    const videos = (Array.isArray(catalog.videos) ? catalog.videos : []).map((video) => {
+      const product = productNameAliases[video.product.toLowerCase()] || video.product
+      return {
+        ...video,
+        product,
+        productId: product
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, ''),
+      }
+    })
     const intro = document.querySelector('[data-video-intro]')
     if (catalog.intro) intro.textContent = catalog.intro
     const products = [...new Map(videos.map((video) => [video.productId, video.product])).entries()]
