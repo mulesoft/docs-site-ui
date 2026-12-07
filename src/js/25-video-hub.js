@@ -10,7 +10,12 @@
     if (introSource) {
       document.querySelector('[data-video-intro]').replaceChildren(...introSource.childNodes)
     }
-    source?.remove()
+    let learningPathsFromPage = []
+    try {
+      learningPathsFromPage = JSON.parse(source?.querySelector('#video-hub-learning-paths')?.textContent || '[]')
+    } catch (error) {
+      console.error('Unable to read video learning paths', error)
+    }
     let catalog
     try {
       catalog = JSON.parse(document.querySelector('#video-hub-catalog')?.textContent || '{}')
@@ -74,7 +79,11 @@
     topicButton('', 'All topics')
     topics.forEach((topic) => topicButton(topic, topic))
 
-    const path = catalog.learning_paths?.[0]
+    const learningPaths = Array.isArray(catalog.learning_paths) && catalog.learning_paths.length
+      ? catalog.learning_paths
+      : learningPathsFromPage
+    source?.remove()
+    const path = learningPaths?.[0]
     if (path && Array.isArray(path.steps) && path.steps.length) {
       const pathSection = document.querySelector('[data-video-path]')
       pathSection.hidden = false
@@ -130,9 +139,8 @@
 
       const docs = card.querySelector('[data-video-docs]')
       if (video.docUrl) {
-        if (!window.location.hostname) {
-          const siteRoot = window.location.href.split('/build/site')[0] + '/build/site'
-          docs.href = `${siteRoot}${video.docUrl}`
+        if (window.location.protocol === 'file:') {
+          docs.href = new URL(`..${video.docUrl}`, window.location.href).href
         } else if (/^(?:dev-docs-internal\.|beta\.docs\.mulesoft\.com$)/.test(window.location.hostname)) {
           const betaPrefix = window.location.pathname.match(/^\/(beta-[^/]+)/)?.[1]
           docs.href = betaPrefix ? `/${betaPrefix}${video.docUrl}` : video.docUrl
