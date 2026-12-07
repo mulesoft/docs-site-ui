@@ -701,7 +701,7 @@
         },
       ],
     },
-        {
+    {
       id: 'icon-nav-component-govcloud-plus',
       viewBox: '0 0 24 24',
       paths: [
@@ -1244,7 +1244,7 @@
           fill: 'var(--lume-c-icon-color-foreground-3)',
           'fill-rule': 'evenodd',
           'clip-rule': 'evenodd',
-          },
+        },
       ],
     },
     {
