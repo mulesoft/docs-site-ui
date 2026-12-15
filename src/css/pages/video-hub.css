@@ -475,9 +475,10 @@
 
   & .video-hub-play-icon {
     align-items: center;
-    background: rgb(255 255 255 / 22%);
-    border: 2px solid rgb(255 255 255 / 75%);
+    background: rgb(3 45 97 / 88%);
+    border: 2px solid #fff;
     border-radius: 50%;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 45%);
     display: flex;
     height: 52px;
     justify-content: center;
