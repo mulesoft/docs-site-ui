@@ -106,27 +106,33 @@
       document.querySelector('[data-video-path-description]').textContent = path.description || ''
       const steps = document.querySelector('[data-video-path-steps]')
       pathSection.querySelector('.video-hub-eyebrow').textContent = 'Video Series'
-      path.steps.forEach((item) => {
+      path.steps.forEach((item, index) => {
         const step = document.createElement('li')
         const title = document.createElement('button')
         title.textContent = item.title
         title.type = 'button'
         title.className = 'video-hub-path-step-link'
         title.addEventListener('click', () => {
-          const video = videos.find((candidate) => candidate.vid === item.vid)
+          const video =
+            videos.find((candidate) => candidate.vid === item.vid) ||
+            videos.find(
+              (candidate) =>
+                candidate.seriesId === 'agent-fabric' && candidate.sequence === (item.sequence || index + 1)
+            )
           if (video) {
-            openPlayer(video, `https://share.vidyard.com/watch/${encodeURIComponent(video.vid)}`)
-            return
+            if (video.vid) {
+              openPlayer(video, `https://share.vidyard.com/watch/${encodeURIComponent(video.vid)}`)
+              return
+            }
+            state.product = ''
+            state.topic = ''
+            productSelect.value = ''
+            topicContainer.querySelectorAll('[data-topic]').forEach((button) => {
+              button.setAttribute('aria-pressed', String(button.dataset.topic === ''))
+            })
+            render()
+            document.getElementById(`video-card-${video.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
           }
-          state.product = ''
-          state.topic = ''
-          productSelect.value = ''
-          topicContainer.querySelectorAll('[data-topic]').forEach((button) => {
-            button.setAttribute('aria-pressed', String(button.dataset.topic === ''))
-          })
-          render()
-          const target = videos.find((candidate) => candidate.title === item.title)
-          document.getElementById(`video-card-${target?.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
         })
         if (item.comingSoon) step.classList.add('is-coming-soon')
         step.append(title)
@@ -153,7 +159,7 @@
       if (!video.vid) {
         card.classList.add('is-coming-soon')
         play.disabled = true
-        card.querySelector('.video-hub-play-icon').hidden = true
+        card.querySelector('.video-hub-play-icon').remove()
         card.querySelector('[data-video-coming-soon]').hidden = false
       }
       card.querySelector('[data-video-title]').id = `video-title-${video.id}`
