@@ -209,6 +209,26 @@
     color: #fff;
   }
 
+  & .video-hub-path-step-link {
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+    text-align: left;
+  }
+
+  & .video-hub-path-step-link:hover,
+  & .video-hub-path-step-link:focus-visible {
+    color: #014486;
+    text-decoration: underline;
+  }
+
+  & .video-hub-path li.is-coming-soon {
+    opacity: .75;
+  }
+
   & .video-hub-count {
     color: var(--font-color-default);
     font-size: .85rem;

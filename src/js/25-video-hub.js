@@ -33,20 +33,32 @@
       'flex gateway pdk': 'Omni Gateway PDK',
       'anypoint flex gateway pdk': 'Omni Gateway PDK',
     }
+    const navigation = Array.isArray(catalog.navigation) ? catalog.navigation : []
+    const productMetadata = new Map(
+      navigation.flatMap((group) =>
+        (group.products || []).map((product) => [product.id, { ...product, groupId: group.id, groupName: group.name }])
+      )
+    )
     const videos = (Array.isArray(catalog.videos) ? catalog.videos : []).map((video) => {
       const product = productNameAliases[video.product.toLowerCase()] || video.product
+      const rawProductId = video.productId || product
+      const productId = rawProductId
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '')
+      const metadata = productMetadata.get(productId)
       return {
         ...video,
         product,
-        productId: product
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, '-')
-          .replace(/^-|-$/g, ''),
+        productId,
+        functionName: metadata?.name || video.productName || product,
+        areaId: metadata?.groupId || video.areaId || 'other',
+        areaName: metadata?.groupName || video.areaName || 'Other',
       }
     })
     const intro = document.querySelector('[data-video-intro]')
     if (catalog.intro) intro.textContent = catalog.intro
-    const products = [...new Map(videos.map((video) => [video.productId, video.product])).entries()]
+    const products = [...new Map(videos.map((video) => [video.productId, video.functionName])).entries()]
     const state = { product: '', topic: '', query: '' }
     const productSelect = document.querySelector('[data-video-product]')
     const topicContainer = document.querySelector('[data-video-topics]')
@@ -58,7 +70,7 @@
     const dialogNewTab = dialog.querySelector('[data-video-dialog-new-tab]')
     const dialogClose = dialog.querySelector('[data-video-dialog-close]')
     let dialogOpener
-    const topics = [...new Set(videos.flatMap((video) => video.topics || []))]
+    const topics = [...new Map(videos.map((video) => [video.areaId, video.areaName])).entries()]
     products.forEach(([id, name]) => {
       const option = document.createElement('option')
       option.value = id
@@ -76,24 +88,47 @@
       topicContainer.append(button)
     }
 
-    topicButton('', 'All topics')
-    topics.forEach((topic) => topicButton(topic, topic))
+    topicButton('', 'All areas')
+    topics.forEach(([id, name]) => topicButton(id, name))
 
-    const learningPaths = Array.isArray(catalog.learning_paths) && catalog.learning_paths.length
-      ? catalog.learning_paths
-      : learningPathsFromPage
+    const learningPaths =
+      Array.isArray(catalog.learning_paths) && catalog.learning_paths.length
+        ? catalog.learning_paths
+        : learningPathsFromPage
     source?.remove()
     const path = learningPaths?.[0]
     if (path && Array.isArray(path.steps) && path.steps.length) {
       const pathSection = document.querySelector('[data-video-path]')
       pathSection.hidden = false
+      const areaFilter = document.querySelector('[data-video-area-filter]')
+      if (areaFilter) areaFilter.hidden = false
       document.querySelector('[data-video-path-title]').textContent = path.title || ''
       document.querySelector('[data-video-path-description]').textContent = path.description || ''
       const steps = document.querySelector('[data-video-path-steps]')
+      pathSection.querySelector('.video-hub-eyebrow').textContent = 'Video Series'
       path.steps.forEach((item) => {
         const step = document.createElement('li')
-        const title = document.createElement('span')
+        const title = document.createElement('button')
         title.textContent = item.title
+        title.type = 'button'
+        title.className = 'video-hub-path-step-link'
+        title.addEventListener('click', () => {
+          const video = videos.find((candidate) => candidate.vid === item.vid)
+          if (video) {
+            openPlayer(video, `https://share.vidyard.com/watch/${encodeURIComponent(video.vid)}`)
+            return
+          }
+          state.product = ''
+          state.topic = ''
+          productSelect.value = ''
+          topicContainer.querySelectorAll('[data-topic]').forEach((button) => {
+            button.setAttribute('aria-pressed', String(button.dataset.topic === ''))
+          })
+          render()
+          const target = videos.find((candidate) => candidate.title === item.title)
+          document.getElementById(`video-card-${target?.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        })
+        if (item.comingSoon) step.classList.add('is-coming-soon')
         step.append(title)
         steps.append(step)
       })
@@ -103,20 +138,29 @@
 
     function renderCard (video, sequence) {
       const card = template.content.firstElementChild.cloneNode(true)
+      card.id = `video-card-${video.id}`
       const play = card.querySelector('[data-video-play]')
       const thumbnail = card.querySelector('[data-video-thumbnail]')
-      const videoUrl = `https://share.vidyard.com/watch/${encodeURIComponent(video.vid)}`
+      const videoUrl = video.vid ? `https://share.vidyard.com/watch/${encodeURIComponent(video.vid)}` : ''
       const cardNewTab = card.querySelector('[data-video-new-tab]')
 
       card.querySelector('[data-video-title]').textContent = video.title || ''
       card.querySelector('[data-video-description]').textContent = video.description || ''
       card.querySelector('[data-video-duration]').textContent = video.duration || ''
-      card.querySelector('[data-video-sequence]').textContent = sequence
-      play.setAttribute('aria-label', `Play ${video.title}`)
+      card.querySelector('[data-video-sequence]').textContent = video.sequence || sequence
+      card.querySelector('[data-video-duration]').hidden = !video.duration
+      play.setAttribute('aria-label', video.vid ? `Play ${video.title}` : `${video.title} (coming soon)`)
+      if (!video.vid) {
+        card.classList.add('is-coming-soon')
+        play.disabled = true
+        card.querySelector('.video-hub-play-icon').hidden = true
+        card.querySelector('[data-video-coming-soon]').hidden = false
+      }
       card.querySelector('[data-video-title]').id = `video-title-${video.id}`
 
-      thumbnail.src = video.thumbnail
-      play.addEventListener('click', () => openPlayer(video, videoUrl))
+      if (video.thumbnail) thumbnail.src = video.thumbnail
+      else thumbnail.hidden = true
+      if (video.vid) play.addEventListener('click', () => openPlayer(video, videoUrl))
       if (videoUrl) {
         cardNewTab.href = videoUrl
         cardNewTab.setAttribute('aria-label', `Open video in new tab: ${video.title}`)
@@ -140,7 +184,8 @@
       const docs = card.querySelector('[data-video-docs]')
       if (video.docUrl) {
         if (window.location.protocol === 'file:') {
-          docs.href = new URL(`..${video.docUrl}`, window.location.href).href
+          const docPath = video.docUrl.replace(/^\//, '')
+          docs.href = new URL(`../${docPath}`, window.location.href).href
         } else if (/^(?:dev-docs-internal\.|beta\.docs\.mulesoft\.com$)/.test(window.location.hostname)) {
           const betaPrefix = window.location.pathname.match(/^\/(beta-[^/]+)/)?.[1]
           docs.href = betaPrefix ? `/${betaPrefix}${video.docUrl}` : video.docUrl
@@ -163,11 +208,18 @@
 
     function render () {
       const matched = videos.filter((video) => {
-        const searchableFields = [video.title, video.description, ...(video.tags || []), ...(video.topics || [])]
+        const searchableFields = [
+          video.title,
+          video.description,
+          video.functionName,
+          video.areaName,
+          ...(video.tags || []),
+          ...(video.topics || []),
+        ]
         const searchable = searchableFields.join(' ').toLowerCase()
         return (
           (!state.product || video.productId === state.product) &&
-          (!state.topic || (video.topics || []).includes(state.topic)) &&
+          (!state.topic || video.areaId === state.topic) &&
           (!state.query || searchable.includes(state.query))
         )
       })
@@ -188,7 +240,7 @@
         const headingRow = document.createElement('div')
         headingRow.className = 'video-hub-category-head'
         const heading = document.createElement('h2')
-        heading.textContent = items[0].product
+        heading.textContent = items[0].functionName
         const headingId = `video-category-${productId}`
         heading.id = headingId
         section.setAttribute('aria-labelledby', headingId)
@@ -201,7 +253,9 @@
         if (!description.textContent) description.hidden = true
         const grid = document.createElement('div')
         grid.className = 'video-hub-grid'
-        items.forEach((video, index) => grid.append(renderCard(video, index + 1)))
+        items
+          .sort((a, b) => (a.sequence || Number.MAX_SAFE_INTEGER) - (b.sequence || Number.MAX_SAFE_INTEGER))
+          .forEach((video, index) => grid.append(renderCard(video, video.sequence || index + 1)))
         headingRow.append(heading, count, description)
         section.append(headingRow, grid)
         results.append(section)
@@ -242,6 +296,7 @@
       const button = event.target.closest('[data-topic]')
       if (!button) return
       state.topic = button.dataset.topic
+      productSelect.value = ''
       topicContainer.querySelectorAll('[data-topic]').forEach((item) => {
         item.setAttribute('aria-pressed', String(item === button))
       })
