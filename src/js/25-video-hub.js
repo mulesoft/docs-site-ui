@@ -58,7 +58,11 @@
     })
     const intro = document.querySelector('[data-video-intro]')
     if (catalog.intro) intro.textContent = catalog.intro
-    const products = [...new Map(videos.map((video) => [video.productId, video.functionName])).entries()]
+    const productsByArea = new Map()
+    videos.forEach((video) => {
+      if (!productsByArea.has(video.areaId)) productsByArea.set(video.areaId, new Map())
+      productsByArea.get(video.areaId).set(video.productId, video.functionName)
+    })
     const state = { product: '', topic: '', query: '' }
     const productSelect = document.querySelector('[data-video-product]')
     const topicContainer = document.querySelector('[data-video-topics]')
@@ -71,12 +75,31 @@
     const dialogClose = dialog.querySelector('[data-video-dialog-close]')
     let dialogOpener
     const topics = [...new Map(videos.map((video) => [video.areaId, video.areaName])).entries()]
-    products.forEach(([id, name]) => {
-      const option = document.createElement('option')
-      option.value = id
-      option.textContent = name
-      productSelect.append(option)
+    navigation.forEach((group) => {
+      const products = productsByArea.get(group.id)
+      if (!products?.size) return
+      const optgroup = document.createElement('optgroup')
+      optgroup.label = group.name
+      products.forEach((name, id) => {
+        const option = document.createElement('option')
+        option.value = id
+        option.textContent = name
+        optgroup.append(option)
+      })
+      productSelect.append(optgroup)
     })
+    const otherProducts = productsByArea.get('other')
+    if (otherProducts?.size) {
+      const optgroup = document.createElement('optgroup')
+      optgroup.label = 'Other'
+      otherProducts.forEach((name, id) => {
+        const option = document.createElement('option')
+        option.value = id
+        option.textContent = name
+        optgroup.append(option)
+      })
+      productSelect.append(optgroup)
+    }
 
     const topicButton = (topic, label) => {
       const button = document.createElement('button')
@@ -108,22 +131,23 @@
       pathSection.querySelector('.video-hub-eyebrow').textContent = 'Video Series'
       path.steps.forEach((item, index) => {
         const step = document.createElement('li')
-        const title = document.createElement('button')
+        const title = document.createElement('a')
+        const video =
+          videos.find((candidate) => candidate.vid === item.vid) ||
+          videos.find(
+            (candidate) => candidate.seriesId === 'agent-fabric' && candidate.sequence === (item.sequence || index + 1)
+          )
+        title.href = `#video-card-${video?.id || `agent-fabric-${item.sequence || index + 1}`}`
         title.textContent = item.title
-        title.type = 'button'
         title.className = 'video-hub-path-step-link'
-        title.addEventListener('click', () => {
-          const video =
-            videos.find((candidate) => candidate.vid === item.vid) ||
-            videos.find(
-              (candidate) =>
-                candidate.seriesId === 'agent-fabric' && candidate.sequence === (item.sequence || index + 1)
-            )
+        title.addEventListener('click', (event) => {
           if (video) {
             if (video.vid) {
+              event.preventDefault()
               openPlayer(video, `https://share.vidyard.com/watch/${encodeURIComponent(video.vid)}`)
               return
             }
+            event.preventDefault()
             state.product = ''
             state.topic = ''
             productSelect.value = ''
@@ -307,22 +331,6 @@
         item.setAttribute('aria-pressed', String(item === button))
       })
       render()
-    })
-    const pathLink = document.querySelector('[data-video-path-link]')
-    pathLink?.addEventListener('click', (event) => {
-      event.preventDefault()
-      state.product = ''
-      state.topic = ''
-      state.query = ''
-      productSelect.value = ''
-      document.querySelector('[data-video-search]').value = ''
-      topicContainer.querySelectorAll('[data-topic]').forEach((item) => {
-        item.setAttribute('aria-pressed', String(item.dataset.topic === ''))
-      })
-      render()
-      const firstPathVideo = path && videos.find((video) => video.title === path.steps[0]?.title)
-      const section = firstPathVideo && document.getElementById(`video-product-${firstPathVideo.productId}`)
-      if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' })
     })
     dialogClose.addEventListener('click', closePlayer)
     dialog.addEventListener('close', () => {
