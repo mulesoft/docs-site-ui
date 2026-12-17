@@ -137,7 +137,9 @@
           videos.find(
             (candidate) => candidate.seriesId === 'agent-fabric' && candidate.sequence === (item.sequence || index + 1)
           )
-        title.href = `#video-card-${video?.id || `agent-fabric-${item.sequence || index + 1}`}`
+        title.href = video?.vid
+          ? `https://share.vidyard.com/watch/${encodeURIComponent(video.vid)}`
+          : `#video-card-${video?.id || `agent-fabric-${item.sequence || index + 1}`}`
         title.textContent = item.title
         title.className = 'video-hub-path-step-link'
         title.addEventListener('click', (event) => {
