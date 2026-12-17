@@ -21,6 +21,7 @@
   if (!dropdowns.length) return
 
   const href = window.location.href
+  const isFileProtocol = window.location.protocol === 'file:'
   const mdUrl = href.endsWith('/') ? href + 'index.md' : href.replace(/(?:\.html)?(?=#|$)/, '.md')
   const prompt = 'Read from ' + href + ' so I can ask questions about it.'
 
@@ -28,7 +29,7 @@
 
   // Skip markdown check on localhost (local testing)
   const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-  if (!isLocalhost) {
+  if (!isLocalhost && !isFileProtocol) {
     fetch(mdUrl, { method: 'HEAD' })
       .then((res) => {
         if (!res.ok) removeDropdowns()
@@ -90,6 +91,10 @@
     if (openPerplexity) openPerplexity.href = 'https://www.perplexity.ai/search?q=' + encodeURIComponent(prompt)
 
     const copyMd = () => {
+      if (isFileProtocol) {
+        window.open(mdUrl, '_blank')
+        return
+      }
       fetch(mdUrl)
         .then((res) => res.text())
         .then((text) => {
