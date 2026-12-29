@@ -625,6 +625,26 @@
       ],
     },
     {
+      id: 'icon-nav-component-on-premises',
+      viewBox: '0 0 24 24',
+      paths: [
+        // lume-icons/product/server-on-prem
+        {
+          d: 'M7 8a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM7 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM10 7.99a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM10 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z',
+          fill: 'var(--lume-c-icon-color-foreground-1)',
+        },
+        {
+          d: 'M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7v1.99h5a1 1 0 1 1 0 2H6a1 1 0 1 1 0-2h5V17H4a2 2 0 0 1-2-2V5Zm18 0H4v4h16V5Zm0 6H4v4h16v-4Z',
+          fill: 'var(--lume-c-icon-color-foreground-1)',
+        },
+      ],
+    },
+    {
+      id: 'icon-nav-component-hybrid-standalone',
+      viewBox: '0 0 24 24',
+      paths: hybridCloudPaths,
+    },
+    {
       id: 'icon-nav-component-eu-control-plane',
       viewBox: '0 0 24 24',
       paths: cloudCheckPaths,
@@ -664,6 +684,25 @@
     },
     {
       id: 'icon-nav-component-gov-cloud',
+      viewBox: '0 0 24 24',
+      paths: [
+        // lume-icons/product/gov-cloud
+        {
+          d: 'm10.764 7.5-.112 2.25h9.656l.886-1.548a.469.469 0 0 0-.407-.702H10.764ZM2.585 14.25h7.844l-.112 2.25h9.99l.887 1.548a.469.469 0 0 1-.407.702H10.452a.234.234 0 0 1-.234-.246l.1-2.004H2.495a.234.234 0 0 1-.234-.246l.089-1.781a.234.234 0 0 1 .234-.223Z',
+          fill: 'var(--lume-c-icon-color-foreground-2)',
+        },
+        {
+          d: 'm10.54 12-.111 2.25h8.59l-.564-.985a.281.281 0 0 1 0-.28l.564-.985H10.54Z',
+          fill: 'var(--lume-c-icon-color-foreground-1)',
+        },
+        {
+          d: 'M2.992 7.5h7.772l.097-1.955a.281.281 0 0 0-.281-.295H3.076a.281.281 0 0 0-.281.267L2.71 7.205c-.008.16.12.295.28.295ZM10.652 9.75h-7.8a.281.281 0 0 0-.28.267l-.084 1.688c-.008.16.12.295.28.295h7.773l.111-2.25Z',
+          fill: 'var(--lume-c-icon-color-foreground-3)',
+        },
+      ],
+    },
+        {
+      id: 'icon-nav-component-govcloud-plus',
       viewBox: '0 0 24 24',
       paths: [
         // lume-icons/product/gov-cloud
@@ -1169,7 +1208,7 @@
       paths: chevronDownPaths,
     },
     {
-      id: 'icon-nav-page-general-browser-support',
+      id: 'icon-nav-component-ms-browser-support',
       viewBox: '0 0 24 24',
       paths: [
         // lume-icons/utility/globe
@@ -1179,6 +1218,33 @@
           'fill-rule': 'evenodd',
           'clip-rule': 'evenodd',
         },
+      ],
+    },
+    {
+      id: 'icon-nav-component-ms-bridget-integration',
+      viewBox: '0 0 24 24',
+      paths: [
+        // modules/platform/design_system/icons/ui/assets/utility/bridget.svg
+        {
+          d: 'M8.39999 9.5L9.18749 10.8125L10.5 11.6L9.18749 12.3875L8.39999 13.7L7.61249 12.3875L6.29999 11.6L7.61249 10.8125L8.39999 9.5Z',
+          fill: 'var(--lume-c-icon-color-foreground-3)',
+        },
+        {
+          d: 'M15.6 9.5L16.3875 10.8125L17.7 11.6L16.3875 12.3875L15.6 13.7L14.8125 12.3875L13.5 11.6L14.8125 10.8125L15.6 9.5Z',
+          fill: 'var(--lume-c-icon-color-foreground-3)',
+        },
+        {
+          d: 'M13.875 15.2191C14.3063 14.8741 14.9362 14.9441 15.2812 15.3754C15.6263 15.8067 15.5563 16.4366 15.125 16.7816C14.1649 17.5498 13.1176 18.0004 12 18.0004C10.8824 18.0004 9.83514 17.5498 8.875 16.7816C8.44374 16.4366 8.37374 15.8067 8.71875 15.3754C9.06376 14.9441 9.69374 14.8741 10.125 15.2191C10.8315 15.7844 11.4509 16.0004 12 16.0004C12.5491 16.0004 13.1685 15.7844 13.875 15.2191Z',
+          fill: 'var(--lume-c-icon-color-foreground-3)',
+          'fill-rule': 'evenodd',
+          'clip-rule': 'evenodd',
+        },
+        {
+          d: 'M6.21053 1.5H17.7895C20.1149 1.5 22 3.29086 22 5.5V17.5C22 19.7091 20.1149 21.5 17.7895 21.5H6.21053C3.88512 21.5 2 19.7091 2 17.5V5.5C2 3.29086 3.88512 1.5 6.21053 1.5ZM6.21053 3.5H17.7895C18.9522 3.5 19.8947 4.39543 19.8947 5.5V6.5H4.10526V5.5C4.10526 4.39543 5.04782 3.5 6.21053 3.5ZM4.10526 8.5H19.8947V17.5C19.8947 18.6046 18.9522 19.5 17.7895 19.5H6.21053C5.04782 19.5 4.10526 18.6046 4.10526 17.5V8.5ZM7.26316 4H9.36842C9.94977 4 10.4211 4.44772 10.4211 5C10.4211 5.55228 9.94977 6 9.36842 6H7.26316C6.68181 6 6.21053 5.55228 6.21053 5C6.21053 4.44772 6.68181 4 7.26316 4Z',
+          fill: 'var(--lume-c-icon-color-foreground-3)',
+          'fill-rule': 'evenodd',
+          'clip-rule': 'evenodd',
+          },
       ],
     },
     {
@@ -1195,7 +1261,7 @@
       ],
     },
     {
-      id: 'icon-nav-page-general-learning-map-api-management',
+      id: 'icon-nav-component-apim-home',
       viewBox: '0 0 24 24',
       paths: [
         // lume-icons/utility/api-group
@@ -1214,7 +1280,26 @@
       ],
     },
     {
-      id: 'icon-nav-page-general-contribute',
+      id: 'icon-nav-component-dev-hub',
+      viewBox: '0 0 24 24',
+      paths: [
+        // lume-icons/product/exchange
+        {
+          d: 'M5.315 4.902a9.807 9.807 0 0 0-.96 1.045l5.258 5.257 1.59-1.591-4.666-4.666c-.336-.337-.876-.371-1.222-.045ZM18.684 19.098c.345-.325.665-.674.96-1.045L14.38 12.79l-1.591 1.591 4.672 4.672c.336.337.876.371 1.222.045Z',
+          fill: 'var(--lume-c-icon-color-foreground-1)',
+        },
+        {
+          d: 'M5.96 7.552 4.357 5.947A9.709 9.709 0 0 0 2.25 12c0 2.287.787 4.39 2.106 6.053l1.605-1.605A7.466 7.466 0 0 1 4.5 12c0-1.665.543-3.204 1.46-4.448ZM18.035 7.55l1.607-1.606a9.707 9.707 0 0 1 2.104 6.053 9.714 9.714 0 0 1-2.102 6.056l-1.609-1.607a7.466 7.466 0 0 0 1.461-4.449 7.466 7.466 0 0 0-1.46-4.448Z',
+          fill: 'var(--lume-c-icon-color-foreground-2)',
+        },
+        {
+          d: 'M19.643 5.947a9.802 9.802 0 0 0-.959-1.045c-.346-.326-.886-.292-1.222.045L4.355 18.053c.295.371.615.72.96 1.045.346.326.886.292 1.222-.045L19.644 5.947Z',
+          fill: 'var(--lume-c-icon-color-foreground-3)',
+        },
+      ],
+    },
+    {
+      id: 'icon-nav-component-ms-docs-contribute',
       viewBox: '0 0 24 24',
       paths: [
         // lume-icons/utility/logo-github
@@ -1227,7 +1312,7 @@
       ],
     },
     {
-      id: 'icon-nav-page-general-use-mulesoft-docs-with-ai',
+      id: 'icon-nav-component-ms-docs-with-ai',
       viewBox: '0 0 24 24',
       paths: [
         // lume-icons/utility/logo-mulesoft
@@ -1240,7 +1325,7 @@
       ],
     },
     {
-      id: 'icon-nav-page-general-glossary',
+      id: 'icon-nav-component-ms-docs-glossary',
       viewBox: '0 0 24 24',
       paths: [
         // lume-icons/utility/documentation
@@ -1253,12 +1338,51 @@
       ],
     },
     {
+      id: 'icon-nav-component-ms-java-support',
+      viewBox: '0 0 24 24',
+      paths: [
+        // lume-icons/utility/code
+        {
+          d: 'M13.775 3.521a1 1 0 0 1 .774 1.184l-3.14 15a1 1 0 1 1-1.958-.41l3.14-15a1 1 0 0 1 1.184-.774Zm3.62 2.683a1 1 0 0 1 1.4.19L21.77 10.3a2.005 2.005 0 0 1 0 2.41l-.005.007-2.97 3.89a1 1 0 0 1-1.59-1.214l2.966-3.884a.011.011 0 0 0 .001-.003v-.002l-.001-.003-.001-.001-2.966-3.894a1 1 0 0 1 .19-1.402ZM6.612 6.26a1 1 0 0 1 .177 1.403L3.84 11.472a.01.01 0 0 0-.001.002v.002l.002.004 2.958 3.917a1 1 0 0 1-1.596 1.206l-2.96-3.92-.002-.003a2.005 2.005 0 0 1 0-2.41l.01-.012 2.96-3.82a1 1 0 0 1 1.403-.178Z',
+          fill: 'var(--lume-c-icon-color-foreground-3)',
+          'fill-rule': 'evenodd',
+          'clip-rule': 'evenodd',
+        },
+      ],
+    },
+    {
+      id: 'icon-nav-component-archive',
+      viewBox: '0 0 24 24',
+      paths: [
+        // lume-icons/utility/books
+        {
+          d: 'M2 4a2 2 0 0 1 2-2h2c.364 0 .706.097 1 .268A1.99 1.99 0 0 1 8 2h4c.565 0 1.075.234 1.438.61a2.01 2.01 0 0 1 .045-.012l1.931-.518a2 2 0 0 1 2.45 1.414l4.141 15.455a2 2 0 0 1-1.414 2.45l-1.932.517a2 2 0 0 1-2.45-1.414L14 12.256V20a2 2 0 0 1-2 2H8a1.99 1.99 0 0 1-1-.268A1.99 1.99 0 0 1 6 22H4a2 2 0 0 1-2-2V4Zm6 16h4v-2H8v2Zm-2-2H4v2h2v-2Zm2-2h4V8H8v8ZM8 6h4V4H8v2ZM6 4H4v12h2V4Zm9.036 4.393 2.07 7.728 1.932-.518-2.07-7.727-1.932.517Zm1.414-2.45-.518-1.931L14 4.53l.518 1.931 1.932-.517Zm3.106 11.592-1.932.518.517 1.931 1.932-.517-.517-1.932Z',
+          fill: 'var(--lume-c-icon-color-foreground-3)',
+          'fill-rule': 'evenodd',
+          'clip-rule': 'evenodd',
+        },
+      ],
+    },
+    {
       id: 'icon-nav-page-general-intro-platform-hosting',
       viewBox: '0 0 24 24',
       paths: serverCloudPaths,
     },
     {
-      id: 'icon-nav-page-agent-fabric-af-get-started',
+      id: 'icon-nav-page-agent-fabric-index',
+      viewBox: '0 0 24 24',
+      paths: [
+        // lume-icons/utility/house
+        {
+          d: 'M10.543 2.589a2 2 0 0 1 2.914 0l6.02 6.4.003.002 2.248 2.39a1 1 0 1 1-1.456 1.37l-.522-.554v7.67A2.13 2.13 0 0 1 17.625 22H6.375a2.13 2.13 0 0 1-2.125-2.133v-7.67l-.522.555a1 1 0 0 1-1.456-1.37l2.248-2.39.003-.004 6.02-6.399ZM6.25 10.071V20h2.77v-4.867A2.13 2.13 0 0 1 11.145 13h1.731a2.13 2.13 0 0 1 2.125 2.133V20h2.749v-9.929L12 3.96l-5.75 6.112ZM13.001 20v-5H11.02v5H13Z',
+          fill: 'var(--lume-c-icon-color-foreground-3)',
+          'fill-rule': 'evenodd',
+          'clip-rule': 'evenodd',
+        },
+      ],
+    },
+    {
+      id: 'icon-nav-page-agent-fabric-get-started',
       viewBox: '0 0 24 24',
       paths: [
         // lume-icons/utility/agent-fabric
@@ -1394,19 +1518,6 @@
       ],
     },
     {
-      id: 'icon-nav-page-agent-fabric-index',
-      viewBox: '0 0 24 24',
-      paths: [
-        // lume-icons/utility/house
-        {
-          d: 'M10.543 2.589a2 2 0 0 1 2.914 0l6.02 6.4.003.002 2.248 2.39a1 1 0 1 1-1.456 1.37l-.522-.554v7.67A2.13 2.13 0 0 1 17.625 22H6.375a2.13 2.13 0 0 1-2.125-2.133v-7.67l-.522.555a1 1 0 0 1-1.456-1.37l2.248-2.39.003-.004 6.02-6.399ZM6.25 10.071V20h2.77v-4.867A2.13 2.13 0 0 1 11.145 13h1.731a2.13 2.13 0 0 1 2.125 2.133V20h2.749v-9.929L12 3.96l-5.75 6.112ZM13.001 20v-5H11.02v5H13Z',
-          fill: 'var(--lume-c-icon-color-foreground-3)',
-          'fill-rule': 'evenodd',
-          'clip-rule': 'evenodd',
-        },
-      ],
-    },
-    {
       id: 'icon-nav-component-agent-network',
       viewBox: '0 0 24 24',
       paths: [
@@ -1439,7 +1550,7 @@
       ],
     },
     {
-      id: 'icon-nav-page-general-learning-map-mulesoft-ai',
+      id: 'icon-nav-component-ms-ai',
       viewBox: '0 0 24 24',
       paths: [
         // lume-icons/utility/sparkle
@@ -1452,7 +1563,33 @@
       ],
     },
     {
-      id: 'icon-nav-page-general-usage-reports',
+      id: 'icon-nav-component-connector-builder',
+      viewBox: '0 0 24 24',
+      paths: [
+        // lume-icons/utility/circles-four-connected
+        {
+          d: 'M6 4c-1.108 0-2 .892-2 2s.892 2 2 2 2-.892 2-2-.892-2-2-2ZM2 6c0-2.212 1.788-4 4-4a3.997 3.997 0 0 1 3.875 3.001l4.248.008A3.997 3.997 0 0 1 18 2c2.212 0 4 1.788 4 4a3.997 3.997 0 0 1-3 3.874v4.252c1.727.443 3 2.007 3 3.874 0 2.212-1.788 4-4 4a3.997 3.997 0 0 1-3.874-3H9.874A3.997 3.997 0 0 1 6 22c-2.212 0-4-1.788-4-4a3.997 3.997 0 0 1 3-3.874V9.874A3.997 3.997 0 0 1 2 6Zm5 3.874v4.252A4 4 0 0 1 9.874 17h4.252A4 4 0 0 1 17 14.126V9.874a4 4 0 0 1-2.872-2.865L9.874 7A4 4 0 0 1 7 9.874Zm9-3.854A1.996 1.996 0 0 0 18 8c1.108 0 2-.892 2-2s-.892-2-2-2a1.996 1.996 0 0 0-2 2.012v.008ZM6 16c-1.108 0-2 .892-2 2s.892 2 2 2 2-.892 2-2-.892-2-2-2Zm12 0c-1.108 0-2 .892-2 2s.892 2 2 2 2-.892 2-2-.892-2-2-2Z',
+          fill: 'var(--lume-c-icon-color-foreground-3)',
+          'fill-rule': 'evenodd',
+          'clip-rule': 'evenodd',
+        },
+      ],
+    },
+    {
+      id: 'icon-nav-component-ms-headless',
+      viewBox: '0 0 24 24',
+      paths: [
+        // lume-icons/product/stack
+        {
+          d: 'M11.684 4.051a1 1 0 0 1 .632 0l9 3a1 1 0 0 1 0 1.898l-9 3a1 1 0 0 1-.632 0l-9-3a1 1 0 0 1 0-1.898l9-3ZM6.162 8 12 9.946 17.838 8 12 6.054 6.162 8Zm-1.11 4.684a1 1 0 0 1 1.264-.633L12 13.946l5.684-1.895a1 1 0 0 1 .632 1.898l-6 2a1 1 0 0 1-.632 0l-6-2a1 1 0 0 1-.633-1.265Zm0 4a1 1 0 0 1 1.264-.633L12 17.946l5.684-1.895a1 1 0 0 1 .632 1.898l-6 2a1 1 0 0 1-.632 0l-6-2a1 1 0 0 1-.633-1.265Z',
+          fill: 'var(--lume-c-icon-color-foreground-3)',
+          'fill-rule': 'evenodd',
+          'clip-rule': 'evenodd',
+        },
+      ],
+    },
+    {
+      id: 'icon-nav-component-usage-home',
       viewBox: '0 0 24 24',
       paths: [
         // lume-icons/utility/gauge-arrow
